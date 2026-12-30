@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tanya Sharma</title>
+<meta name="claude:search" content="A clean, minimal personal website with four views: home, portfolio, interests and contact. White page, centred name, short first-person text and pixel-art drawings, with a wildflower meadow along the bottom where a cat chases a butterfly and a click plants a flower. Also a portfolio site, about page or personal homepage.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Tanya Sharma studies financial mathematics at Baruch College. Coding projects, writing, artwork and current reading.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#151a20);--ink:light-dark(#20242b,#eceae4);--soft:light-dark(#5d636d,#a9afb8);--line:light-dark(#e2e4e6,#313842);--red:light-dark(#b0483a,#f0a08e)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:400 18px/1.6 Newsreader,Georgia,serif;overflow-x:clip}
+header{padding:clamp(28px,5vw,52px) 16px 0;text-align:center}
+h1,h2,h3,nav,.meta,.note,footer p{font-family:Figtree,system-ui,sans-serif}
+h1{font-size:clamp(28px,4vw,34px);line-height:1.1;font-weight:500;letter-spacing:0;margin:0}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 clamp(16px,4vw,36px);margin-top:12px;font-size:16px;font-weight:500}
+nav a{display:flex;align-items:center;min-height:44px;color:var(--soft);text-decoration:none}
+nav a:hover{color:var(--ink)}
+nav a[aria-current]{color:var(--ink);text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:7px}
+main{flex:1;width:100%;max-width:820px;margin:0 auto;padding:clamp(24px,4vw,40px) 20px clamp(28px,4vw,48px)}
+main:focus,section:focus{outline:none}
+.js section:not(.on){display:none}
+section+section{margin-top:64px}
+.js section+section{margin-top:0}
+p{margin:0 0 16px}
+a{color:inherit;text-decoration-color:var(--red);text-underline-offset:4px;text-decoration-thickness:1.5px}
+a:hover{color:var(--red)}
+:focus-visible{outline:2px solid var(--red);outline-offset:4px;border-radius:2px}
+canvas{display:block;image-rendering:pixelated}
+#home{max-width:580px;margin-inline:auto}
+#picture{width:min(100%,336px);aspect-ratio:7/5;height:auto;margin:0 auto 32px;border-radius:4px}
+h2{font-size:23px;line-height:1.2;font-weight:500;margin:0 0 6px}
+h3{font-size:18px;line-height:1.3;font-weight:500;margin:0}
+.lead{max-width:60ch;margin-bottom:28px}
+.note{font-size:14px;line-height:1.5;color:var(--soft);margin:0}
+.grid{list-style:none;margin:0 0 28px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 32px}
+.grid canvas{width:100%;height:auto;aspect-ratio:8/5;border-radius:4px;margin-bottom:14px}
+.grid p{margin:4px 0 0;font-size:17px;line-height:1.5}
+.meta{font-size:14px!important;color:var(--soft)}
+.rows{list-style:none;margin:0 0 28px;padding:0;border-top:1px solid var(--line)}
+.rows li{display:grid;grid-template-columns:64px minmax(0,1fr) minmax(0,1.6fr);gap:4px 24px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+.rows canvas{width:64px;height:64px}
+.rows p{margin:0;font-size:17px;line-height:1.5}
+#contact{max-width:580px;margin-inline:auto}
+.mail{font-size:20px;line-height:1.4;margin:0 0 12px;overflow-wrap:anywhere}
+.links{display:flex;flex-wrap:wrap;gap:0 28px;margin-bottom:20px}
+.links a{display:flex;align-items:center;min-height:44px}
+footer p{text-align:center;font-size:14px;color:var(--soft);margin:0;padding:0 16px}
+#rainbow{position:fixed;top:0;left:0;z-index:1;pointer-events:none}
+h1,h2,h3,nav,main p,.links,footer p{position:relative;z-index:2}
+#meadow{width:100%;height:224px;cursor:pointer}
+@media(max-width:600px){
+.grid{grid-template-columns:minmax(0,1fr)}
+.rows li{grid-template-columns:56px minmax(0,1fr);align-items:start}
+.rows canvas{width:56px;height:56px;grid-row:span 2}
+}
+</style>
+</head>
+<body>
+<header>
+<h1>Tanya Sharma</h1>
+<nav aria-label="Main">
+<a href="#home">Home</a><a href="#portfolio">Portfolio</a><a href="#interests">Interests</a><a href="#contact">Contact</a>
+</nav>
+</header>
+
+<main>
+<!-- HOME: to use a photo, replace the canvas with <img id="picture" src="photo.jpg" alt="Tanya Sharma" style="object-fit:cover"> -->
+<section id="home" tabindex="-1" aria-label="Home">
+<canvas id="picture" width="84" height="60" role="img" aria-label="Pixel drawing of a fluffy cream and brown cat sitting by a tree above a field of poppies"></canvas>
+<p>Hi, I’m Tanya. I’m a freshman at Baruch College in New York, studying financial mathematics. I’m originally from California.</p>
+<p>I’m interested in algorithmic trading and defense technology.</p>
+<p>You can look through my <a href="#portfolio">portfolio</a>, read about my <a href="#interests">interests</a>, or <a href="#contact">get in touch</a>.</p>
+</section>
+
+<section id="portfolio" tabindex="-1" aria-labelledby="pt">
+<h2 id="pt">Portfolio</h2>
+<p class="lead">My coding projects, writing and artwork.</p>
+<ul class="grid" id="projects"></ul>
+</section>
+
+<section id="interests" tabindex="-1" aria-labelledby="it">
+<h2 id="it">Interests</h2>
+<p class="lead">Books I’m reading.</p>
+<ul class="rows" id="likes"></ul>
+</section>
+
+<section id="contact" tabindex="-1" aria-labelledby="ct">
+<h2 id="ct">Contact</h2>
+<p>Email is the best way to reach me.</p>
+<p class="mail"><a href="mailto:tisharma07@gmail.com">tisharma07@gmail.com</a></p>
+<div class="links"><a href="https://www.linkedin.com/in/tanyasharma5/">LinkedIn</a><a href="https://github.com/tanyaishitasharma">GitHub</a></div>
+</section>
+</main>
+
+<footer>
+<p>Click the meadow to plant a flower.</p>
+<canvas id="meadow" role="img" aria-label="Pixel meadow of poppies, daisies and cornflowers where a fluffy cream and brown cat tries to catch a butterfly"></canvas>
+</footer>
+
+<canvas id="rainbow" aria-hidden="true"></canvas>
+
+<script>
+{
+/* ---------- Your content: edit these two lists ---------- */
+// art: drone, writing, easel, window, book, chart or poster. Add link:'https://...' to make a title clickable.
+const projects=[
+ {title:'Drone',meta:'Coding project, in progress',text:'A drone I’m building. It’s the project I’m proudest of right now.',art:'drone'},
+ {title:'Writing',meta:'Coming soon',text:'I’ll start adding my writing here.',art:'writing'},
+ {title:'Artwork',meta:'Coming soon',text:'I’ll be adding my artwork here.',art:'easel'}
+];
+// art: book, bluebook, greenbook, goldbook, pot, camera or boot
+const likes=[
+ {name:'End Times: Elites, Counter-Elites, and the Path of Political Disintegration',text:'Peter Turchin',art:'book'},
+ {name:'Meditations',text:'Marcus Aurelius',art:'goldbook'},
+ {name:'The Prince',text:'Niccolò Machiavelli',art:'greenbook'},
+ {name:'Percy Jackson',text:'Rick Riordan',art:'bluebook'}
+];
+
+/* ---------- Page ---------- */
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+$('projects').innerHTML=projects.map(p=>`<li><canvas width="64" height="40" data-scene="${esc(p.art)}" aria-hidden="true"></canvas><h3>${p.link?`<a href="${esc(p.link)}">${esc(p.title)}</a>`:esc(p.title)}</h3><p class="meta">${esc(p.meta)}</p><p>${esc(p.text)}</p></li>`).join('');
+$('likes').innerHTML=likes.map(l=>`<li><canvas width="16" height="16" data-icon="${esc(l.art)}" aria-hidden="true"></canvas><h3>${esc(l.name)}</h3><p>${esc(l.text)}</p></li>`).join('');
+
+const views=[...document.querySelectorAll('section')];
+document.documentElement.classList.add('js');
+const show=move=>{
+ const v=views.find(s=>'#'+s.id===location.hash)||views[0];
+ views.forEach(s=>s.classList.toggle('on',s===v));
+ document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v.id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ if(move)v.focus({preventScroll:true});
+ scrollTo(0,0);
+};
+addEventListener('hashchange',()=>show(true));
+show(false);
+
+/* ---------- Pixel drawing ---------- */
+const box=(c,col,...r)=>{c.fillStyle=col;for(let i=0;i<r.length;i+=4)c.fillRect(r[i],r[i+1],r[i+2],r[i+3])};
+const pal={r:'#e0452f',R:'#b12c20',k:'#33222b',w:'#fffdf6',W:'#d5dbe4',y:'#f5bd35',b:'#5b7fe0',B:'#3b56b4',p:'#262c5c',o:'#f39a3a',n:'#6b4632',c:'#f3e8d8',C:'#cdb8a0',d:'#44302a',D:'#8b6b59',e:'#8cc6ff',v:'#c793ff',V:'#fff3ff'};
+const sprite=(c,rows,x,y)=>rows.forEach((row,j)=>[...row].forEach((ch,i)=>{if(pal[ch]){c.fillStyle=pal[ch];c.fillRect(x+i,y+j,1,1)}}));
+const blooms=[
+ ['.rr.rr.','rrrrrrr','rRrkrRr','.RkkkR.','..RRR..'],
+ ['.w.w.','wwwww','.wyw.','wwwww','.W.W.'],
+ ['b.b.b','.bBb.','bBpBb','.bBb.']
+];
+const wings=[['oo...oo','oyo.oyo','.ookoo.','..oko..','.oo.oo.'],['..o.o..','..oyo..','..oko..','...k...','..o.o..']];
+/* The cat, facing right, 20 by 13: cream coat, brown mask, blue eyes, white paws */
+const cats={
+walk1:[
+ '.............dd...dd',
+ '.dDd.........ddcccdd',
+ 'dDDDd........cDDDDDc',
+ 'dDDD.........cDeDeDc',
+ '.dDD..ccccccccDDdDDc',
+ '..DDcccccccccwccDcc.',
+ '...ccccccccccwwwww..',
+ '..CcccccccccccwwwwC.',
+ '..CcccccccccccwwwC..',
+ '..CCcCcccCccccwwC...',
+ '...DDC.CD...DD.DD...',
+ '...dD...dD..dD..dD..',
+ '...ww...ww..ww..ww..'],
+walk2:[
+ '.............dd...dd',
+ '.............ddcccdd',
+ '.dDd.........cDDDDDc',
+ 'dDDDd........cDeDeDc',
+ 'dDDD..ccccccccDDdDDc',
+ '.dDDcccccccccwccDcc.',
+ '...ccccccccccwwwww..',
+ '..CcccccccccccwwwwC.',
+ '..CcccccccccccwwwC..',
+ '..CCcCcccCccccwwC...',
+ '....DDDC....CDDD....',
+ '....dDdD....dDdD....',
+ '....wwww....wwww....'],
+crouch1:[
+ '....................',
+ '....................',
+ '....................',
+ '.dDd.........dd...dd',
+ 'dDDDd........ddcccdd',
+ 'dDDDccccc....cDDDDDc',
+ '.dDcccccccc..cDeDeDc',
+ '..ccccccccccccDDdDDc',
+ '..CccccccccccwccDcc.',
+ '..CccccccccccwwwwwC.',
+ '..CCcccccccCCwwwwC..',
+ '..DDDcCCccCC.DDDDD..',
+ '..www.........wwwww.'],
+crouch2:[
+ '....................',
+ '....................',
+ '....................',
+ 'dDd..........dd...dd',
+ 'DDDd.ccc.....ddcccdd',
+ 'dDDcccccc....cDDDDDc',
+ '..ccccccccc..cDeDeDc',
+ '..ccccccccccccDDdDDc',
+ '..CccccccccccwccDcc.',
+ '..CccccccccccwwwwwC.',
+ '..CCcccccccCCwwwwC..',
+ '..DDDcCCccCC.DDDDD..',
+ '..www.........wwwww.'],
+leap:[
+ '.............dd...dd',
+ '.............ddcccdd',
+ '.............cDDDDDc',
+ '......ccccccccDeDeDc',
+ 'dDd.ccccccccccDDdDDc',
+ 'DDDDcccccccccwccDcc.',
+ 'dDDcccccccccwwwwwDDd',
+ '..CccccccccwwwwCDDww',
+ '..CCccccCCC..DDDww..',
+ '.DDDCC.DD...........',
+ 'dDD...dD............',
+ 'ww...ww.............',
+ '....................'],
+sit1:[
+ '.......dd...dd......',
+ '.......ddcccdd......',
+ '.......cDDDDDc......',
+ '.......cDeDeDc......',
+ '.......cDDdDDc......',
+ '......cccwDwccc.....',
+ '......ccwwwwwcc.....',
+ '.....cccwwwwwccc....',
+ '.....ccCwwwwwCcc....',
+ '.dDd.ccDDwwwDDcc....',
+ 'dDDDdccDDDcDDDcc....',
+ 'dDDDDccdDDcDDdcc....',
+ '.dddd.cwwwcwwwc.....'],
+sit2:[
+ '.......dd...dd......',
+ '.......ddcccdd......',
+ '.......cDDDDDc......',
+ '.......cDeDeDc......',
+ '.......cDDdDDc......',
+ '......cccwDwccc.....',
+ '......ccwwwwwcc.....',
+ '.....cccwwwwwccc....',
+ '.dDd.ccCwwwwwCcc....',
+ 'dDDDdccDDwwwDDcc....',
+ 'dDDDDccDDDcDDDcc....',
+ 'dDDDDccdDDcDDdcc....',
+ '.dddd.cwwwcwwwc.....']
+};
+const flower=(c,x,y,h,kind,lean,stem)=>{
+ const b=blooms[kind];
+ for(let i=0;i<h;i++)box(c,stem,x+Math.round(lean*(i/h)**2),y-i,1,1);
+ if(h>6)box(c,stem,x+1,y-3,2,1,x-2,y-5,2,1);
+ sprite(c,b,x+Math.round(lean)-(b[0].length>>1),y-h-b.length+2);
+};
+const seeded=s=>()=>(s=(s*16807)%2147483647)/2147483647;
+const hill=(c,W,H,f,body,edge,shade)=>{
+ for(let x=0;x<W;x++){const y=Math.round(f(x));box(c,body,x,y,1,H-y);box(c,edge,x,y,1,2);box(c,shade,x,y+11+Math.round(3*Math.sin(x/9)),1,H)}
+};
+
+/* Home picture */
+const scene=()=>{
+ const c=$('picture').getContext?.('2d');if(!c)return;
+ ['#8fc4e8','#a5d0ea','#bddcec','#d6e6e8','#f0e6d2','#f8dcb8'].forEach((s,i)=>box(c,s,0,i*7,84,8));
+ box(c,'#fff3c9',14,9,8,10,13,10,10,8);box(c,'#ffe28a',15,10,6,8,14,11,8,6);
+ box(c,'#fffdf6',32,8,16,3,36,6,8,2,66,15,12,2,69,13,6,2);
+ hill(c,84,60,x=>33+4*Math.sin(x/13+1),'#9dbfae','#b5d1bd','#8fb3a5');
+ hill(c,84,60,x=>39-5*Math.sin(x/22-1),'#6fa267','#93bf78','#5e9160');
+ box(c,'#5a3c2e',57,24,4,14,55,36,8,2);box(c,'#7a5540',57,24,1,14);
+ box(c,'#2f6b48',47,12,24,12,50,8,18,18,54,5,10,4);
+ box(c,'#4a8f55',48,12,14,7,51,8,10,6,54,5,6,4);
+ box(c,'#7fb968',50,12,6,2,53,8,5,2,55,16,4,2);
+ hill(c,84,60,x=>49+2*Math.sin(x/11),'#43804b','#6aa655','#35693f');
+ sprite(c,cats.sit1,32,29);
+ const r=seeded(11);
+ for(let i=0;i<17;i++)flower(c,3+i*5,59-Math.floor(r()*4),4+Math.floor(r()*5),r()<.7?0:1,0,'#2a5736');
+};
+scene();
+
+/* Portfolio pictures, 64 by 40 */
+const art={
+ drone(c){box(c,'#bfe0ee',0,0,64,40);box(c,'#fffdf6',6,6,12,3,9,4,6,2,46,28,12,3);box(c,'#33384a',14,15,36,2,16,12,2,4,46,12,2,4);box(c,'#7b8494',9,11,16,1,39,11,16,1);box(c,'#e0452f',25,13,14,9);box(c,'#b12c20',25,20,14,2);box(c,'#f58a72',26,14,5,1);box(c,'#262c5c',29,22,6,4);box(c,'#8cc6ff',30,23,2,2);box(c,'#33384a',23,22,2,6,39,22,2,6,20,28,7,1,37,28,7,1)},
+ writing(c){box(c,'#f3d3c4',0,0,64,40);box(c,'#d9ad9a',19,7,28,30);box(c,'#fffdf6',17,5,28,30);box(c,'#33384a',21,9,12,2);box(c,'#b9bec9',21,14,20,1,21,17,18,1,21,20,20,1,21,23,13,1);for(let i=0;i<10;i++)box(c,i>8?'#33384a':i>7?'#f3e8d8':'#3b56b4',46-i,15+i,3,1)},
+ easel(c){box(c,'#c3dcb8',0,0,64,40);box(c,'#7a5540',31,2,2,4,21,30,2,8,41,30,2,8,18,29,28,2);box(c,'#fffdf6',19,6,26,23);box(c,'#8fc4e8',21,8,22,12);box(c,'#ffe28a',24,10,4,4);box(c,'#93bf78',21,19,22,8);box(c,'#43804b',21,23,22,4);box(c,'#e0452f',25,21,3,2,33,22,3,2,38,20,3,2)},
+ window(c){box(c,'#f3c9bd',0,0,64,40);box(c,'#d99f90',13,8,42,30);box(c,'#fffdf6',11,6,42,30);box(c,'#e0452f',11,6,42,4);box(c,'#fffdf6',13,7,2,2,16,7,2,2);box(c,'#5b7fe0',14,13,17,12);box(c,'#f5bd35',25,15,3,3);box(c,'#43804b',14,21,17,4,18,19,7,2);box(c,'#33384a',34,13,15,2);box(c,'#b9bec9',34,17,13,1,34,19,15,1,34,21,10,1,14,28,10,4,27,28,10,4,40,28,9,4)},
+ book(c){box(c,'#f7dc91',0,0,64,40);box(c,'#d9b75f',14,33,38,3);box(c,'#a83324',12,8,40,25);box(c,'#fffdf6',14,6,17,25,33,6,17,25);box(c,'#d5dbe4',30,6,4,26);box(c,'#b9bec9',36,10,11,1,36,13,11,1,36,16,8,1,36,20,11,1,36,23,9,1);box(c,'#e0452f',18,13,9,8,17,15,11,5);box(c,'#43804b',21,10,3,3,24,10,3,1);box(c,'#f58a72',19,14,2,3);box(c,'#b9bec9',18,25,9,1)},
+ chart(c){box(c,'#bcd0f2',0,0,64,40);box(c,'#94addb',12,33,42,2);[[14,9],[21,15],[28,12],[35,20],[42,25]].forEach(([x,h],i)=>{box(c,i===4?'#e0452f':'#3b56b4',x,33-h,5,h);box(c,i===4?'#f58a72':'#5b7fe0',x,33-h,1,h)})},
+ poster(c){box(c,'#c3dcb8',0,0,64,40);box(c,'#93b787',22,5,24,33);box(c,'#262c5c',20,3,24,33);box(c,'#f5bd35',34,6,6,6,33,7,8,4);box(c,'#fffdf6',23,6,1,1,28,10,1,1,25,14,1,1,30,5,1,1,24,17,16,9);box(c,'#d5dbe4',38,17,2,9);box(c,'#43804b',20,29,24,7,24,28,8,1);box(c,'#6b4632',25,26,1,4,38,26,1,4)}
+};
+document.querySelectorAll('[data-scene]').forEach(e=>(art[e.dataset.scene]||art.window)(e.getContext('2d')));
+
+/* Interest icons, 16 by 16 */
+const icons={
+ bluebook(c){icons.book(c,'#3b56b4')},greenbook(c){icons.book(c,'#43804b')},goldbook(c){icons.book(c,'#d99a2b')},
+ book(c,cover='#b12c20'){box(c,cover,1,3,14,11);box(c,'#fffdf6',2,2,6,10,8,2,6,10);box(c,'#b9bec9',7,2,2,11,3,4,3,1,3,6,3,1,3,8,3,1,10,4,3,1,10,6,3,1,10,8,2,1)},
+ pot(c){box(c,'#5b7fe0',2,7,12,7,3,14,10,1,0,8,2,2,14,8,2,2);box(c,'#3b56b4',11,7,3,7,3,14,10,1);box(c,'#8ba6f0',3,8,1,4);box(c,'#f5bd35',3,6,10,1);box(c,'#aab2bf',5,3,1,2,6,1,1,2,9,3,1,2,10,1,1,2)},
+ camera(c){box(c,'#7b8494',1,4,14,10,5,2,6,2);box(c,'#e0452f',1,7,14,4);box(c,'#fffdf6',5,5,6,8,4,6,8,6);box(c,'#262c5c',6,6,4,6,5,7,6,4);box(c,'#5b7fe0',6,7,2,2);box(c,'#f5bd35',12,5,2,1)},
+ boot(c){box(c,'#a86b43',4,1,6,10,4,8,11,5);box(c,'#c98a5c',4,1,2,11);box(c,'#fffdf6',8,3,2,1,8,5,2,1,8,7,3,1);box(c,'#7a4c30',3,13,13,2);box(c,'#e0452f',4,1,6,1)}
+};
+document.querySelectorAll('[data-icon]').forEach(e=>(icons[e.dataset.icon]||icons.book)(e.getContext('2d')));
+
+/* Meadow */
+const mc=$('meadow'),m=mc.getContext('2d'),H=56,still=matchMedia('(prefers-reduced-motion:reduce)');
+const day=[['#c9dfc0','#dbeacf','#bdd6b5'],['#93bf84','#b0d398','#83b179'],['#5c9a5b','#7fb968','#4f8b53'],['#3a7546','#5c9a4f','#2f633c']];
+const night=[['#24373a','#2f4748','#203134'],['#274a42','#356053','#22423b'],['#23523f','#34704f','#1e4737'],['#1b4232','#2d6245','#16382a']];
+const lines=[x=>12+5*Math.sin(x/31)+2*Math.sin(x/11),x=>21+4*Math.sin(x/24+2)+2*Math.sin(x/9),x=>31+3*Math.sin(x/28+4)+Math.sin(x/7),x=>43+2*Math.sin(x/19+1)];
+const isDark=()=>getComputedStyle(document.documentElement).colorScheme==='dark'||(document.documentElement.dataset.theme!=='light'&&matchMedia('(prefers-color-scheme:dark)').matches);
+let W=0,plants=[],planted=[],cat=null,prey=null;
+const lay=()=>{
+ W=Math.max(1,Math.ceil(mc.clientWidth/4));mc.width=W;mc.height=H;
+ const r=seeded(7);plants=[];
+ for(let x=3;x<W;x+=4+Math.floor(r()*7)){const row=r()<.4?2:3,k=r();plants.push({x,row,y:Math.min(H-1,Math.round(lines[row](x)+5+r()*8)),h:6+Math.floor(r()*7),k:k<.5?0:k<.78?1:2})}
+ if(!cat||cat.x>W-9||prey.gx>W-8)meet();
+};
+/* The cat walks after the lilac butterfly, crouches, leaps, misses, sits and tries again */
+const ground=x=>Math.round(lines[3](x))+4;
+const meet=()=>{const x=Math.round(W*.5);cat={x,f:1,st:'crouch',t:0,x0:x,up:0};prey={x:x+17,y:29,gx:x+17,gy:29}};
+const flee=()=>{
+ // away from the cat, on whichever side has more room
+ const room=cat.x<W/2?W-14-cat.x:cat.x-14,d=Math.max(24,Math.min(room,30+Math.random()*70));
+ prey.gx=Math.max(8,Math.min(W-8,cat.x+(cat.x<W/2?d:-d)));prey.gy=26+Math.random()*4;
+};
+const step=dt=>{
+ cat.t+=dt;
+ const go=(k,v,to)=>{const d=to-prey[k];prey[k]+=Math.sign(d)*Math.min(Math.abs(d),v*dt)};
+ const next=st=>{cat.st=st;cat.t=0};
+ if(cat.st==='walk'){
+  const d=prey.x-cat.x;if(Math.abs(d)>2)cat.f=Math.sign(d);
+  if(Math.abs(d)>17)cat.x+=cat.f*Math.min(20*dt,Math.abs(d)-16);else if(Math.abs(prey.x-prey.gx)<2)next('crouch');
+  go('x',30,prey.gx);go('y',12,prey.gy);
+ }else if(cat.st==='crouch'){
+  if(cat.t>1.5){cat.x0=cat.x;next('leap')}
+ }else if(cat.st==='leap'){
+  const k=Math.min(1,cat.t/.9);
+  cat.x=Math.max(10,Math.min(W-10,cat.x0+cat.f*20*k));cat.up=Math.round(15*Math.sin(Math.PI*k));
+  if(k>.25)go('y',34,8);
+  if(k===1){cat.up=0;next('sit')}
+ }else{
+  go('y',10,8);
+  if(cat.t>1.7){flee();next('walk')}
+ }
+};
+const drawCat=t=>{
+ const two=Math.floor(t*(cat.st==='walk'?5:cat.st==='crouch'?6:2))%2+1;
+ const rows=cats[cat.st==='leap'?'leap':cat.st+two];
+ sprite(m,cat.f>0?rows:rows.map(q=>[...q].reverse().join('')),Math.round(cat.x)-10,ground(cat.x)-12-cat.up);
+};
+const drawPrey=t=>sprite(m,wings[still.matches?0:Math.floor(t*7)%2].map(q=>q.replace(/o/g,'v').replace(/y/g,'V')),Math.round(prey.x+1.5*Math.sin(t*3))-3,Math.round(prey.y+1.5*Math.sin(t*4.3))-2);
+const paint=t=>{
+ if(!cat)return;
+ const g=isDark()?night:day;m.clearRect(0,0,W,H);
+ lines.forEach((f,i)=>{
+  hill(m,W,H,f,...g[i]);
+  if(i>1)for(let x=i;x<W;x+=5)box(m,g[i][1],x,Math.round(f(x))-2,1,3,x+2,Math.round(f(x))-1,1,2);
+  for(const p of [...plants,...planted].sort((a,b)=>a.y-b.y))if(p.row===i&&p.x<W+4){
+   const h=p.born==null?p.h:Math.max(1,Math.min(p.h,Math.round((t-p.born)*14)));
+   flower(m,p.x,p.y,h,p.k,1.3*Math.sin(t*1.1+p.x/14),g[3][2]);
+  }
+ });
+ drawCat(t);drawPrey(t);
+ const n=Math.max(2,Math.min(5,Math.round(W/75)));
+ for(let i=0;i<n;i++){
+  const x=Math.round(((i+.5)/n)*W+13*Math.sin(t*.35+i*2)),y=Math.round(13+i%3*4+6*Math.sin(t*.8+i*1.7));
+  sprite(m,wings[still.matches?0:Math.floor(t*6+i)%2],x-3,y);
+ }
+};
+const now=()=>performance.now()/1000;
+const ro=new ResizeObserver(()=>{lay();paint(still.matches?99999:now())});ro.observe(mc);
+let last=0;
+const tick=ms=>{if(!still.matches&&ms-last>80&&W){step(Math.min(.15,(ms-last)/1000));last=ms;paint(ms/1000)}requestAnimationFrame(tick)};
+requestAnimationFrame(tick);
+mc.addEventListener('click',e=>{
+ const b=mc.getBoundingClientRect(),x=Math.floor((e.clientX-b.left)/4),y=Math.max(Math.round(lines[2](x))+4,Math.min(H-1,Math.floor((e.clientY-b.top)/4)));
+ planted.push({x,y,row:y>lines[3](x)?3:2,h:7+Math.floor(Math.random()*6),k:Math.floor(Math.random()*3),born:now()});
+ if(planted.length>150)planted.shift();
+ if(still.matches)paint(99999);
+});
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>paint(now()));
+
+/* Rainbow that follows the cursor, in slightly finer pixels than the meadow (px = pixel size, life = seconds the tail lasts) */
+const rc=$('rainbow'),rb=rc.getContext('2d'),bands=['#e0452f','#f39a3a','#f5bd35','#7fb968','#5b7fe0','#a77be0'],life=.35,px=3;
+const fit=()=>{rc.width=Math.ceil(innerWidth/px);rc.height=Math.ceil(innerHeight/px);rc.style.width=rc.width*px+'px';rc.style.height=rc.height*px+'px'};
+fit();addEventListener('resize',fit);
+let trail=[],head=null,aim=null,going=false,before=0;
+const ribbon=ms=>{
+ const t=ms/1000,dt=Math.min(.05,Math.max(.001,t-before));before=t;
+ if(aim&&head){
+  const dx=aim.x-head.x,dy=aim.y-head.y,k=1-Math.exp(-dt*22);
+  if(Math.hypot(dx,dy)>.4){
+   const a=Math.atan2(dy,dx);
+   // red starts on the upper side; after that the ribbon turns with the cursor
+   if(!trail.length){head.a=a;head.s=dx<0?-1:1}
+   head.a+=Math.atan2(Math.sin(a-head.a),Math.cos(a-head.a))*Math.min(1,dt*20);
+   head.x+=dx*k;head.y+=dy*k;
+   trail.push({x:head.x,y:head.y,a:head.a,s:head.s,t});
+  }
+ }
+ trail=trail.filter(p=>t-p.t<life);
+ rb.clearRect(0,0,rc.width,rc.height);
+ for(let i=1;i<trail.length;i++){
+  const p=trail[i-1],q=trail[i],n=Math.ceil(Math.hypot(q.x-p.x,q.y-p.y)*3)+3,old=(t-p.t)/life;
+  for(let j=0;j<=n;j++){
+   const u=j/n,a=p.a+(q.a-p.a)*u,x=p.x+(q.x-p.x)*u,y=p.y+(q.y-p.y)*u;
+   bands.forEach((col,b)=>{
+    const o=(b-2.5)*p.s,X=Math.round(x-Math.sin(a)*o),Y=Math.round(y+Math.cos(a)*o);
+    // the tail breaks up into loose pixels before it goes
+    if(old>.9?(X%2||Y%2):old>.78&&(X+Y)%2)return;
+    rb.fillStyle=col;rb.fillRect(X,Y,1,1);
+   });
+  }
+ }
+ if(trail.length)requestAnimationFrame(ribbon);else going=false;
+};
+addEventListener('pointermove',e=>{
+ if(still.matches||e.pointerType==='touch')return;
+ aim={x:e.clientX/px,y:e.clientY/px};
+ if(!head)trail=[];
+ if(!head||!trail.length)head={...(head||aim),a:0,s:1};
+ if(!going){going=true;before=performance.now()/1000;requestAnimationFrame(ribbon)}
+});
+document.documentElement.addEventListener('pointerleave',()=>{aim=head=null});
+}
+</script>
+</body>
+</html>
