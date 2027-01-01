@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Tanya Sharma</title>
-<meta name="claude:search" content="A clean, minimal personal website with four views: home, portfolio, interests and contact. White page, centred name, short first-person text and pixel-art drawings, with a wildflower meadow along the bottom where a cat chases a butterfly and a click plants a flower. Also a portfolio site, about page or personal homepage.">
+<meta name="claude:search" content="A clean, minimal personal website with four views: home, portfolio, interests and contact. White page, centred name, short first-person text and pixel-art drawings, with a wildflower meadow along the bottom where a cat plays, can be petted, and a click plants a flower. Also a portfolio site, about page or personal homepage.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Tanya Sharma studies financial mathematics at Baruch College. Coding projects, writing, artwork and current reading.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
@@ -102,7 +102,7 @@ h1,h2,h3,nav,main p,.links,footer p{position:relative;z-index:2}
 
 <footer>
 <p>Click the meadow to plant a flower.</p>
-<canvas id="meadow" role="img" aria-label="Pixel meadow of poppies, daisies and cornflowers where a fluffy cream and brown cat tries to catch a butterfly"></canvas>
+<canvas id="meadow" role="img" aria-label="Pixel meadow of poppies, daisies and cornflowers where a fluffy cream and brown cat plays"></canvas>
 </footer>
 
 <canvas id="rainbow" aria-hidden="true"></canvas>
@@ -151,7 +151,7 @@ show(false);
 
 /* ---------- Pixel drawing ---------- */
 const box=(c,col,...r)=>{c.fillStyle=col;for(let i=0;i<r.length;i+=4)c.fillRect(r[i],r[i+1],r[i+2],r[i+3])};
-const pal={r:'#e0452f',R:'#b12c20',k:'#33222b',w:'#fffdf6',W:'#d5dbe4',y:'#f5bd35',b:'#5b7fe0',B:'#3b56b4',p:'#262c5c',o:'#f39a3a',n:'#6b4632',c:'#f3e8d8',C:'#cdb8a0',d:'#44302a',D:'#8b6b59',e:'#8cc6ff',v:'#c793ff',V:'#fff3ff'};
+const pal={r:'#e0452f',R:'#b12c20',k:'#33222b',w:'#fffdf6',W:'#d5dbe4',y:'#f5bd35',b:'#5b7fe0',B:'#3b56b4',p:'#262c5c',o:'#f39a3a',n:'#6b4632',c:'#f3e8d8',C:'#cdb8a0',d:'#44302a',D:'#8b6b59',e:'#8cc6ff',i:'#ff9db0',v:'#c793ff',V:'#fff3ff'};
 const sprite=(c,rows,x,y)=>rows.forEach((row,j)=>[...row].forEach((ch,i)=>{if(pal[ch]){c.fillStyle=pal[ch];c.fillRect(x+i,y+j,1,1)}}));
 const blooms=[
  ['.rr.rr.','rrrrrrr','rRrkrRr','.RkkkR.','..RRR..'],
@@ -159,36 +159,54 @@ const blooms=[
  ['b.b.b','.bBb.','bBpBb','.bBb.']
 ];
 const wings=[['oo...oo','oyo.oyo','.ookoo.','..oko..','.oo.oo.'],['..o.o..','..oyo..','..oko..','...k...','..o.o..']];
-/* The cat, facing right, 20 by 13: cream coat, brown mask, blue eyes, white paws */
+/* The cat, facing right, 20 by 13: cream coat, brown mask, blue eyes, dark brown paws */
 const cats={
+sleep1:[
+ '.............dd...dd',
+ '....ccccccc..ddcccdd',
+ '..ccccccccccccDDDDDc',
+ '.cccccccccccccdDDDdc',
+ '.cCcccccccccccDDdDDc',
+ '.CcccccccccccwwDDDw.',
+ 'DDDdDDDDDdccwwwwwww.',
+ '.dDDDDDDDDDdddCCCC..'],
+sleep2:[
+ '.....ccccc...dd...dd',
+ '...ccccccccc.ddcccdd',
+ '..ccccccccccccDDDDDc',
+ '.cccccccccccccdDDDdc',
+ '.cCcccccccccccDDdDDc',
+ '.CcccccccccccwwDDDw.',
+ 'DDDdDDDDDdccwwwwwww.',
+ '.dDDDDDDDDDdddCCCC..'],
 walk1:[
  '.............dd...dd',
  '.dDd.........ddcccdd',
  'dDDDd........cDDDDDc',
  'dDDD.........cDeDeDc',
  '.dDD..ccccccccDDdDDc',
- '..DDcccccccccwccDcc.',
+ '..DDcccccccccwccccc.',
  '...ccccccccccwwwww..',
  '..CcccccccccccwwwwC.',
  '..CcccccccccccwwwC..',
  '..CCcCcccCccccwwC...',
  '...DDC.CD...DD.DD...',
  '...dD...dD..dD..dD..',
- '...ww...ww..ww..ww..'],
+ '...dd...dd..dd..dd..'],
 walk2:[
  '.............dd...dd',
  '.............ddcccdd',
  '.dDd.........cDDDDDc',
  'dDDDd........cDeDeDc',
  'dDDD..ccccccccDDdDDc',
- '.dDDcccccccccwccDcc.',
+ '.dDDcccccccccwccccc.',
  '...ccccccccccwwwww..',
  '..CcccccccccccwwwwC.',
  '..CcccccccccccwwwC..',
  '..CCcCcccCccccwwC...',
  '....DDDC....CDDD....',
  '....dDdD....dDdD....',
- '....wwww....wwww....'],
+ '....dddd....dddd....'],
 crouch1:[
  '....................',
  '....................',
@@ -198,11 +216,11 @@ crouch1:[
  'dDDDccccc....cDDDDDc',
  '.dDcccccccc..cDeDeDc',
  '..ccccccccccccDDdDDc',
- '..CccccccccccwccDcc.',
+ '..Cccccccccccwccccc.',
  '..CccccccccccwwwwwC.',
  '..CCcccccccCCwwwwC..',
  '..DDDcCCccCC.DDDDD..',
- '..www.........wwwww.'],
+ '..ddd.........ddddd.'],
 crouch2:[
  '....................',
  '....................',
@@ -212,24 +230,24 @@ crouch2:[
  'dDDcccccc....cDDDDDc',
  '..ccccccccc..cDeDeDc',
  '..ccccccccccccDDdDDc',
- '..CccccccccccwccDcc.',
+ '..Cccccccccccwccccc.',
  '..CccccccccccwwwwwC.',
  '..CCcccccccCCwwwwC..',
  '..DDDcCCccCC.DDDDD..',
- '..www.........wwwww.'],
+ '..ddd.........ddddd.'],
 leap:[
  '.............dd...dd',
  '.............ddcccdd',
  '.............cDDDDDc',
  '......ccccccccDeDeDc',
  'dDd.ccccccccccDDdDDc',
- 'DDDDcccccccccwccDcc.',
+ 'DDDDcccccccccwccccc.',
  'dDDcccccccccwwwwwDDd',
- '..CccccccccwwwwCDDww',
- '..CCccccCCC..DDDww..',
+ '..CccccccccwwwwCDDdd',
+ '..CCccccCCC..DDDdd..',
  '.DDDCC.DD...........',
  'dDD...dD............',
- 'ww...ww.............',
+ 'dd...dd.............',
  '....................'],
 sit1:[
  '.......dd...dd......',
@@ -237,29 +255,75 @@ sit1:[
  '.......cDDDDDc......',
  '.......cDeDeDc......',
  '.......cDDdDDc......',
- '......cccwDwccc.....',
+ '......cccwwwccc.....',
  '......ccwwwwwcc.....',
  '.....cccwwwwwccc....',
  '.....ccCwwwwwCcc....',
  '.dDd.ccDDwwwDDcc....',
  'dDDDdccDDDcDDDcc....',
  'dDDDDccdDDcDDdcc....',
- '.dddd.cwwwcwwwc.....'],
+ '.dddd.cdddcdddc.....'],
 sit2:[
  '.......dd...dd......',
  '.......ddcccdd......',
  '.......cDDDDDc......',
  '.......cDeDeDc......',
  '.......cDDdDDc......',
- '......cccwDwccc.....',
+ '......cccwwwccc.....',
  '......ccwwwwwcc.....',
  '.....cccwwwwwccc....',
  '.dDd.ccCwwwwwCcc....',
  'dDDDdccDDwwwDDcc....',
  'dDDDDccDDDcDDDcc....',
  'dDDDDccdDDcDDdcc....',
- '.dddd.cwwwcwwwc.....']
+ '.dddd.cdddcdddc.....']
 };
+// playing with a flower: lean in and sniff, lift a front paw, tap gently
+Object.assign(cats,{look:cats.walk1,sniff:[
+ '............................',
+ '.....dDd..........dd...dd...',
+ '....dDDDd.........ddcccdd...',
+ '....dDDD..........cDDDDDc...',
+ '.....dDD..cccccccccDeDeDc...',
+ '......DDcccccccccwcDDdDDc...',
+ '.......ccccccccccwwwww......',
+ '......CcccccccccccwwwwC.....',
+ '......CcccccccccccwwwC......',
+ '......CCcCcccCccccwwC.......',
+ '.......DDC.CD...DD.DD.......',
+ '.......dD...dD..dD..dD......',
+ '.......dd...dd..dd..dd......'],
+lift:[
+ '.................dd...dd....',
+ '.....dDd.........ddcccdd....',
+ '....dDDDd........cDDDDDc....',
+ '....dDDD.........cDeDeDc....',
+ '.....dDD..ccccccccDDdDDc....',
+ '......DDcccccccccwccccc.....',
+ '.......ccccccccccwwwww......',
+ '......CcccccccccccwwwwC.....',
+ '......CcccccccccccwwwDD.....',
+ '......CCcCcccCccccwwCDDd....',
+ '.......DDC.CD...DD....dd....',
+ '.......dD...dD..dD..........',
+ '.......dd...dd..dd..........'],
+tap:[
+ '.................dd...dd....',
+ '.....dDd.........ddcccdd....',
+ '....dDDDd........cDDDDDc....',
+ '....dDDD.........cDeDeDc....',
+ '.....dDD..ccccccccDDdDDc....',
+ '......DDcccccccccwccccc.....',
+ '.......ccccccccccwwwww...dd.',
+ '......CcccccccccccwwwDDDDdd.',
+ '......CcccccccccccwwwDddd...',
+ '......CCcCcccCccccwwC.......',
+ '.......DDC.CD...DD..........',
+ '.......dD...dD..dD..........',
+ '.......dd...dd..dd..........']});
+// being petted: eyes closed, head leaning into the hand
+cats.pet1=cats.sit1.map((q,i)=>i===3?q.replace('DeDeD','ddDdd'):q);
+cats.pet2=cats.sit2.map((q,i)=>i<5?'.'+(i===3?q.replace('DeDeD','ddDdd'):q).slice(0,-1):q);
 const flower=(c,x,y,h,kind,lean,stem)=>{
  const b=blooms[kind];
  for(let i=0;i<h;i++)box(c,stem,x+Math.round(lean*(i/h)**2),y-i,1,1);
@@ -327,40 +391,84 @@ const lay=()=>{
  W=Math.max(1,Math.ceil(mc.clientWidth/4));mc.width=W;mc.height=H;
  const r=seeded(7);plants=[];
  for(let x=3;x<W;x+=4+Math.floor(r()*7)){const row=r()<.4?2:3,k=r();plants.push({x,row,y:Math.min(H-1,Math.round(lines[row](x)+5+r()*8)),h:6+Math.floor(r()*7),k:k<.5?0:k<.78?1:2})}
- if(!cat||cat.x>W-9||prey.gx>W-8)meet();
+ if(!cat||cat.x>W-11)meet();
 };
-/* The cat walks after the lilac butterfly, crouches, leaps, misses, sits and tries again */
+/* The cat: hunts the lilac butterfly, sniffs and taps flowers, sits, and naps when it gets tired.
+   Stroke it with the cursor and it stops, sits down and enjoys it */
 const ground=x=>Math.round(lines[3](x))+4;
-const meet=()=>{const x=Math.round(W*.5);cat={x,f:1,st:'crouch',t:0,x0:x,up:0};prey={x:x+17,y:29,gx:x+17,gy:29}};
-const flee=()=>{
- // away from the cat, on whichever side has more room
- const room=cat.x<W/2?W-14-cat.x:cat.x-14,d=Math.max(24,Math.min(room,30+Math.random()*70));
- prey.gx=Math.max(8,Math.min(W-8,cat.x+(cat.x<W/2?d:-d)));prey.gy=26+Math.random()*4;
-};
+const inside=x=>Math.max(11,Math.min(W-11,x));
+const hand={x:-99,y:-99,at:-9,puff:-9};
+let hearts=[];
+const overCat=()=>cat&&Math.abs(hand.x-cat.x)<12&&hand.y>ground(cat.x)-16-cat.up&&hand.y<ground(cat.x)+3;
+const meet=()=>{const x=Math.round(W/2);cat={x,f:1,st:'sit',t:0,len:2,x0:x,x1:x,goal:x,up:0,toy:null,tired:0};prey={x:x+17,y:10}};
 const step=dt=>{
- cat.t+=dt;
- const go=(k,v,to)=>{const d=to-prey[k];prey[k]+=Math.sign(d)*Math.min(Math.abs(d),v*dt)};
- const next=st=>{cat.st=st;cat.t=0};
- if(cat.st==='walk'){
-  const d=prey.x-cat.x;if(Math.abs(d)>2)cat.f=Math.sign(d);
-  if(Math.abs(d)>17)cat.x+=cat.f*Math.min(20*dt,Math.abs(d)-16);else if(Math.abs(prey.x-prey.gx)<2)next('crouch');
-  go('x',30,prey.gx);go('y',12,prey.gy);
- }else if(cat.st==='crouch'){
-  if(cat.t>1.5){cat.x0=cat.x;next('leap')}
- }else if(cat.st==='leap'){
-  const k=Math.min(1,cat.t/.9);
-  cat.x=Math.max(10,Math.min(W-10,cat.x0+cat.f*20*k));cat.up=Math.round(15*Math.sin(Math.PI*k));
-  if(k>.25)go('y',34,8);
-  if(k===1){cat.up=0;next('sit')}
+ const c=cat;c.t+=dt;
+ const next=st=>{c.st=st;c.t=0};
+ const sit=()=>{c.toy=null;c.up=0;c.len=2+Math.random()*4;next('sit')};
+ const petted=overCat()||now()-hand.at<1.2;
+ // a sleeping cat sleeps on while it is stroked, and a leaping one lands first
+ if(petted&&!['leap','sleep','pet'].includes(c.st)){c.toy=null;c.f=hand.x<c.x?-1:1;next('pet')}
+ let tx=Math.max(8,Math.min(W-8,c.x+24*Math.sin(now()*.5))),ty=9;
+ if(c.st==='pet'){
+  if(!petted)sit();
+ }else if(c.st==='sleep'){
+  if(c.t>c.len&&!petted)sit();
+ }else if(c.st==='sit'){
+  if(c.t>c.len){
+   if(c.tired>=3){c.tired=0;c.len=18+Math.random()*12;next('sleep');return}
+   c.tired++;
+   if(Math.random()<.45){
+    // a front-row flower at paw height; one a visitor just planted comes first
+    const near=q=>{
+     const top=q.y-q.h,f=Math.sign(q.x-c.x)||1;
+     for(const side of [f,-f]){const at=q.x-side*14;if(q.row===3&&top>38&&top<47&&at>11&&at<W-11&&Math.abs(at-c.x)<90)return {q,at,side}}
+    };
+    const fresh=planted.slice(-3).reverse().filter(q=>now()-q.born<40).map(near).find(Boolean);
+    const all=plants.concat(planted).map(near).filter(Boolean);
+    const pick=fresh||all[Math.floor(Math.random()*all.length)];
+    if(pick){c.toy=pick;c.f=Math.sign(pick.at-c.x)||pick.side;return next('walk')}
+   }
+   // somewhere new for the butterfly to go
+   do{c.goal=12+Math.random()*(W-24)}while(Math.abs(c.goal-c.x)<24||Math.abs(c.goal-c.x)>110);
+   c.f=Math.sign(c.goal-c.x);next('walk');
+  }
+ }else if(c.toy){
+  if(c.st==='walk'){
+   const d=c.toy.at-c.x;c.x+=Math.sign(d)*Math.min(Math.abs(d),16*dt);
+   if(Math.abs(d)<.5){c.f=c.toy.side;next('bat')}
+  }else if(c.t>6.5)sit();
  }else{
-  go('y',10,8);
-  if(cat.t>1.7){flee();next('walk')}
+  tx=c.goal;ty=c.st==='leap'?8:27;
+  if(c.st==='walk'){
+   const d=c.f*(c.goal-c.f*16-c.x);
+   if(d>.5)c.x+=c.f*Math.min(d,20*dt);else if(Math.abs(prey.x-c.goal)<2)next('crouch');
+  }else if(c.st==='crouch'){
+   if(c.t>1.4){c.x0=c.x;c.x1=inside(c.x+c.f*20);next('leap')}
+  }else{
+   const k=Math.min(1,c.t/.9);c.x=c.x0+(c.x1-c.x0)*k;c.up=Math.round(15*Math.sin(Math.PI*k));
+   if(k===1)sit();
+  }
+ }
+ const go=(key,v,to)=>{const d=to-prey[key];prey[key]+=Math.sign(d)*Math.min(Math.abs(d),v*dt)};
+ go('x',32,tx);go('y',c.st==='leap'?34:12,ty);
+};
+// seconds into the current tap, or -1 while sniffing
+const tapping=c=>c.t<1.8?-1:(c.t-1.8)%1.6;
+const pose=c=>{const k=tapping(c);return k<0?(c.t%.9<.55?'sniff':'look'):k<.4?'lift':k<.8?'tap':k<1.05?'lift':'look'};
+const beat=(c,t)=>Math.floor(t*(c.st==='walk'?6:c.st==='crouch'?6:c.st==='sleep'?.8:c.st==='pet'?1.6:2))%2+1;
+const drawCat=(c,t)=>{
+ const two=beat(c,t);
+ const rows=cats[c.st==='leap'?'leap':c.st==='bat'?pose(c):c.st+two];
+ sprite(m,c.f>0?rows:rows.map(q=>[...q].reverse().join('')),Math.round(c.x)-(rows[0].length>>1),ground(c.x)-rows.length+1-c.up);
+ // little z's drift up from a sleeping cat
+ if(c.st==='sleep')for(let i=0;i<2;i++){
+  const k=(t*.3+i*.5)%1;
+  sprite(m,k<.45?['www','.w.','www']:['wwww','..w.','.w..','wwww'],Math.round(c.x+c.f*(8+5*k)+Math.sin(k*9))-1,Math.round(ground(c.x)-12-13*k));
  }
 };
-const drawCat=t=>{
- const two=Math.floor(t*(cat.st==='walk'?5:cat.st==='crouch'?6:2))%2+1;
- const rows=cats[cat.st==='leap'?'leap':cat.st+two];
- sprite(m,cat.f>0?rows:rows.map(q=>[...q].reverse().join('')),Math.round(cat.x)-10,ground(cat.x)-12-cat.up);
+const drawHearts=t=>{
+ hearts=hearts.filter(h=>t-h.t<1.5);
+ for(const h of hearts){const k=(t-h.t)/1.5;sprite(m,k>.75?['i.i','iii','.i.']:['.i.i.','iiiii','.iii.','..i..'],Math.round(h.x+2*Math.sin(k*6+h.x))-2,Math.round(h.y-13*k))}
 };
 const drawPrey=t=>sprite(m,wings[still.matches?0:Math.floor(t*7)%2].map(q=>q.replace(/o/g,'v').replace(/y/g,'V')),Math.round(prey.x+1.5*Math.sin(t*3))-3,Math.round(prey.y+1.5*Math.sin(t*4.3))-2);
 const paint=t=>{
@@ -371,10 +479,15 @@ const paint=t=>{
   if(i>1)for(let x=i;x<W;x+=5)box(m,g[i][1],x,Math.round(f(x))-2,1,3,x+2,Math.round(f(x))-1,1,2);
   for(const p of [...plants,...planted].sort((a,b)=>a.y-b.y))if(p.row===i&&p.x<W+4){
    const h=p.born==null?p.h:Math.max(1,Math.min(p.h,Math.round((t-p.born)*14)));
-   flower(m,p.x,p.y,h,p.k,1.3*Math.sin(t*1.1+p.x/14),g[3][2]);
+   const by=cat.st==='bat'&&cat.toy.q===p?cat:null,k=by?tapping(by):-1;
+   // the flower gives a little under the paw, then settles
+   const nudge=k<.4?0:by.f*2.5*(k<.8?Math.min(1,(k-.4)/.15):Math.max(0,1-(k-.8)/.5));
+   flower(m,p.x,p.y,h,p.k,1.3*Math.sin(t*1.1+p.x/14)+nudge,g[3][2]);
+   // one petal floats down after each tap
+   if(k>.5){const d=k-.5;box(m,['#e0452f','#fffdf6','#5b7fe0'][p.k],Math.round(p.x+by.f*(3+4*d)+Math.sin(d*6)),Math.round(p.y-h+9*d),1,1)}
   }
  });
- drawCat(t);drawPrey(t);
+ drawCat(cat,t);drawPrey(t);drawHearts(t);
  const n=Math.max(2,Math.min(5,Math.round(W/75)));
  for(let i=0;i<n;i++){
   const x=Math.round(((i+.5)/n)*W+13*Math.sin(t*.35+i*2)),y=Math.round(13+i%3*4+6*Math.sin(t*.8+i*1.7));
@@ -386,7 +499,19 @@ const ro=new ResizeObserver(()=>{lay();paint(still.matches?99999:now())});ro.obs
 let last=0;
 const tick=ms=>{if(!still.matches&&ms-last>80&&W){step(Math.min(.15,(ms-last)/1000));last=ms;paint(ms/1000)}requestAnimationFrame(tick)};
 requestAnimationFrame(tick);
+// petting: moving over the cat counts as a stroke
+const reach=e=>{const b=mc.getBoundingClientRect();hand.x=(e.clientX-b.left)/4;hand.y=(e.clientY-b.top)/4};
+const stroke=e=>{
+ reach(e);const on=!still.matches&&overCat();mc.style.cursor=on?'grab':'';
+ if(!on)return;
+ const t=now();hand.at=t;
+ if(t-hand.puff>.4&&cat.st!=='leap'){hand.puff=t;hearts.push({x:cat.x+(Math.random()-.5)*12,y:ground(cat.x)-(cat.st==='sleep'?12:17),t})}
+};
+mc.addEventListener('pointermove',stroke);
+mc.addEventListener('pointerdown',stroke);
+mc.addEventListener('pointerleave',()=>{hand.x=hand.y=-99;mc.style.cursor=''});
 mc.addEventListener('click',e=>{
+ if(!still.matches&&(reach(e),overCat())){if(e.pointerType==='touch')hand.x=hand.y=-99;return}
  const b=mc.getBoundingClientRect(),x=Math.floor((e.clientX-b.left)/4),y=Math.max(Math.round(lines[2](x))+4,Math.min(H-1,Math.floor((e.clientY-b.top)/4)));
  planted.push({x,y,row:y>lines[3](x)?3:2,h:7+Math.floor(Math.random()*6),k:Math.floor(Math.random()*3),born:now()});
  if(planted.length>150)planted.shift();
@@ -430,6 +555,7 @@ const ribbon=ms=>{
 };
 addEventListener('pointermove',e=>{
  if(still.matches||e.pointerType==='touch')return;
+ if(e.target===mc&&overCat()){aim=head=null;return} // no rainbow over the cat while petting
  aim={x:e.clientX/px,y:e.clientY/px};
  if(!head)trail=[];
  if(!head||!trail.length)head={...(head||aim),a:0,s:1};
